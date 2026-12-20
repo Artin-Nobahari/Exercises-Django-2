@@ -1,0 +1,15 @@
+/* tailwind css */
+@import "tailwindcss";
+
+/* alpine css */
+@import "./css/alpine.css";
+
+/* brand & status & theme & accent */
+@import "./css/brand.css";
+@import "./css/status.css";
+@import "./css/theme.css";
+@import "./css/accent.css";
+
+/* source templates */
+@source "../../backend/templates/";
+@source "../../backend/apps/**/templates/";

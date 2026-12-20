@@ -1,0 +1,78 @@
+# ==============================
+# Environment variables & Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ==============================
+# Django
+# ==============================
+backend/staticfiles/
+backend/static/vite/
+backend/media/
+
+# Local database
+backend/db.sqlite3
+backend/db.sqlite3-journal
+
+# Logs
+*.log
+
+# ==============================
+# Node / Vite
+# ==============================
+node_modules/
+frontend/node_modules/
+
+# Vite build & cache
+frontend/dist/
+frontend/.vite/
+
+# ==============================
+# IDEs & Editors
+# ==============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==============================
+# OS
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Testing & Coverage
+# ==============================
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==============================
+# Temporary files
+# ==============================
+tmp/
+temp/

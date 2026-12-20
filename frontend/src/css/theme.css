@@ -1,0 +1,49 @@
+/* themes */
+
+@theme inline {
+  --color-theme-50: var(--theme-950);
+  --color-theme-100: var(--theme-900);
+  --color-theme-200: var(--theme-800);
+  --color-theme-300: var(--theme-700);
+  --color-theme-400: var(--theme-600);
+  --color-theme-500: var(--theme-500);
+  --color-theme-600: var(--theme-400);
+  --color-theme-700: var(--theme-300);
+  --color-theme-800: var(--theme-200);
+  --color-theme-900: var(--theme-100);
+  --color-theme-950: var(--theme-50);
+}
+
+
+/* light */
+[data-theme="light"] {
+  color-scheme: light;
+  --theme-50: var(--color-slate-950);
+  --theme-100: var(--color-slate-900);
+  --theme-200: var(--color-slate-800);
+  --theme-300: var(--color-slate-700);
+  --theme-400: var(--color-slate-600);
+  --theme-500: var(--color-slate-500);
+  --theme-600: var(--color-slate-400);
+  --theme-700: var(--color-slate-300);
+  --theme-800: var(--color-slate-200);
+  --theme-900: var(--color-slate-100);
+  --theme-950: var(--color-slate-50);
+}
+
+
+/* dark */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-50: var(--color-slate-50);
+  --theme-100: var(--color-slate-100);
+  --theme-200: var(--color-slate-200);
+  --theme-300: var(--color-slate-300);
+  --theme-400: var(--color-slate-400);
+  --theme-500: var(--color-slate-500);
+  --theme-600: var(--color-slate-600);
+  --theme-700: var(--color-slate-700);
+  --theme-800: var(--color-slate-800);
+  --theme-900: var(--color-slate-900);
+  --theme-950: var(--color-slate-950);
+}

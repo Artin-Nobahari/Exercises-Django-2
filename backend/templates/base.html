@@ -1,0 +1,40 @@
+{% load django_browser_reload %}
+{% load django_vite %}
+
+{% load static %}
+{% load i18n %}
+
+
+<!DOCTYPE html>
+
+<html lang="en" data-theme="dark" data-accent="red">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block description %}{% endblock description %}">
+    <meta name="robots" content="{% block robots %}{% endblock robots %}">
+    <meta name="author" content="{% block author %}{% endblock author %}">
+    <title>{% block title %}{% endblock title %}</title>
+
+    {% vite_hmr_client %}
+
+    {% comment %} style css {% endcomment %}
+    {% vite_asset 'src/style.css' %}
+
+    {% comment %} other css {% endcomment %}
+    {% block extra_css %}{% endblock extra_css %}
+</head>
+<body>
+    
+    {% comment %} content {% endcomment %}
+    {% block content %}{% endblock content %}
+
+    {% comment %} main js {% endcomment %}
+    {% vite_asset 'src/main.js' %}
+
+    {% comment %} other js {% endcomment %}
+    {% block extra_js %}{% endblock extra_js %}
+
+    {% django_browser_reload_script %}
+</body>
+</html>

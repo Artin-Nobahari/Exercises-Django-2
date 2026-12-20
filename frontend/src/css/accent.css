@@ -1,0 +1,232 @@
+/* accents */
+
+@theme inline {
+  --color-accent-50: var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-200: var(--accent-200);
+  --color-accent-300: var(--accent-300);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+  --color-accent-800: var(--accent-800);
+  --color-accent-900: var(--accent-900);
+  --color-accent-950: var(--accent-950);
+}
+
+/* red */
+[data-theme="light"][data-accent="red"] {
+  color-scheme: light;
+  --accent-50: var(--color-red-950);
+  --accent-100: var(--color-red-900);
+  --accent-200: var(--color-red-800);
+  --accent-300: var(--color-red-700);
+  --accent-400: var(--color-red-600);
+  --accent-500: var(--color-red-500);
+  --accent-600: var(--color-red-400);
+  --accent-700: var(--color-red-300);
+  --accent-800: var(--color-red-200);
+  --accent-900: var(--color-red-100);
+  --accent-950: var(--color-red-50);
+}
+
+[data-theme="dark"][data-accent="red"] {
+  color-scheme: dark;
+  --accent-50: var(--color-red-50);
+  --accent-100: var(--color-red-100);
+  --accent-200: var(--color-red-200);
+  --accent-300: var(--color-red-300);
+  --accent-400: var(--color-red-400);
+  --accent-500: var(--color-red-500);
+  --accent-600: var(--color-red-600);
+  --accent-700: var(--color-red-700);
+  --accent-800: var(--color-red-800);
+  --accent-900: var(--color-red-900);
+  --accent-950: var(--color-red-950);
+}
+
+/* green */
+[data-theme="light"][data-accent="green"] {
+  color-scheme: light;
+  --accent-50: var(--color-green-950);
+  --accent-100: var(--color-green-900);
+  --accent-200: var(--color-green-800);
+  --accent-300: var(--color-green-700);
+  --accent-400: var(--color-green-600);
+  --accent-500: var(--color-green-500);
+  --accent-600: var(--color-green-400);
+  --accent-700: var(--color-green-300);
+  --accent-800: var(--color-green-200);
+  --accent-900: var(--color-green-100);
+  --accent-950: var(--color-green-50);
+}
+
+[data-theme="dark"][data-accent="green"] {
+  color-scheme: dark;
+  --accent-50: var(--color-green-50);
+  --accent-100: var(--color-green-100);
+  --accent-200: var(--color-green-200);
+  --accent-300: var(--color-green-300);
+  --accent-400: var(--color-green-400);
+  --accent-500: var(--color-green-500);
+  --accent-600: var(--color-green-600);
+  --accent-700: var(--color-green-700);
+  --accent-800: var(--color-green-800);
+  --accent-900: var(--color-green-900);
+  --accent-950: var(--color-green-950);
+}
+
+/* blue */
+[data-theme="light"][data-accent="blue"] {
+  color-scheme: light;
+  --accent-50: var(--color-blue-950);
+  --accent-100: var(--color-blue-900);
+  --accent-200: var(--color-blue-800);
+  --accent-300: var(--color-blue-700);
+  --accent-400: var(--color-blue-600);
+  --accent-500: var(--color-blue-500);
+  --accent-600: var(--color-blue-400);
+  --accent-700: var(--color-blue-300);
+  --accent-800: var(--color-blue-200);
+  --accent-900: var(--color-blue-100);
+  --accent-950: var(--color-blue-50);
+}
+
+[data-theme="dark"][data-accent="blue"] {
+  color-scheme: dark;
+  --accent-50: var(--color-blue-50);
+  --accent-100: var(--color-blue-100);
+  --accent-200: var(--color-blue-200);
+  --accent-300: var(--color-blue-300);
+  --accent-400: var(--color-blue-400);
+  --accent-500: var(--color-blue-500);
+  --accent-600: var(--color-blue-600);
+  --accent-700: var(--color-blue-700);
+  --accent-800: var(--color-blue-800);
+  --accent-900: var(--color-blue-900);
+  --accent-950: var(--color-blue-950);
+}
+
+/* pink */
+[data-theme="light"][data-accent="pink"] {
+  color-scheme: light;
+  --accent-50: var(--color-pink-950);
+  --accent-100: var(--color-pink-900);
+  --accent-200: var(--color-pink-800);
+  --accent-300: var(--color-pink-700);
+  --accent-400: var(--color-pink-600);
+  --accent-500: var(--color-pink-500);
+  --accent-600: var(--color-pink-400);
+  --accent-700: var(--color-pink-300);
+  --accent-800: var(--color-pink-200);
+  --accent-900: var(--color-pink-100);
+  --accent-950: var(--color-pink-50);
+}
+
+[data-theme="dark"][data-accent="pink"] {
+  color-scheme: dark;
+  --accent-50: var(--color-pink-50);
+  --accent-100: var(--color-pink-100);
+  --accent-200: var(--color-pink-200);
+  --accent-300: var(--color-pink-300);
+  --accent-400: var(--color-pink-400);
+  --accent-500: var(--color-pink-500);
+  --accent-600: var(--color-pink-600);
+  --accent-700: var(--color-pink-700);
+  --accent-800: var(--color-pink-800);
+  --accent-900: var(--color-pink-900);
+  --accent-950: var(--color-pink-950);
+}
+
+/* purple */
+[data-theme="light"][data-accent="purple"] {
+  color-scheme: light;
+  --accent-50: var(--color-purple-950);
+  --accent-100: var(--color-purple-900);
+  --accent-200: var(--color-purple-800);
+  --accent-300: var(--color-purple-700);
+  --accent-400: var(--color-purple-600);
+  --accent-500: var(--color-purple-500);
+  --accent-600: var(--color-purple-400);
+  --accent-700: var(--color-purple-300);
+  --accent-800: var(--color-purple-200);
+  --accent-900: var(--color-purple-100);
+  --accent-950: var(--color-purple-50);
+}
+
+[data-theme="dark"][data-accent="purple"] {
+  color-scheme: dark;
+  --accent-50: var(--color-purple-50);
+  --accent-100: var(--color-purple-100);
+  --accent-200: var(--color-purple-200);
+  --accent-300: var(--color-purple-300);
+  --accent-400: var(--color-purple-400);
+  --accent-500: var(--color-purple-500);
+  --accent-600: var(--color-purple-600);
+  --accent-700: var(--color-purple-700);
+  --accent-800: var(--color-purple-800);
+  --accent-900: var(--color-purple-900);
+  --accent-950: var(--color-purple-950);
+}
+
+/* orange */
+[data-theme="light"][data-accent="orange"] {
+  color-scheme: light;
+  --accent-50: var(--color-orange-950);
+  --accent-100: var(--color-orange-900);
+  --accent-200: var(--color-orange-800);
+  --accent-300: var(--color-orange-700);
+  --accent-400: var(--color-orange-600);
+  --accent-500: var(--color-orange-500);
+  --accent-600: var(--color-orange-400);
+  --accent-700: var(--color-orange-300);
+  --accent-800: var(--color-orange-200);
+  --accent-900: var(--color-orange-100);
+  --accent-950: var(--color-orange-50);
+}
+
+[data-theme="dark"][data-accent="orange"] {
+  color-scheme: dark;
+  --accent-50: var(--color-orange-50);
+  --accent-100: var(--color-orange-100);
+  --accent-200: var(--color-orange-200);
+  --accent-300: var(--color-orange-300);
+  --accent-400: var(--color-orange-400);
+  --accent-500: var(--color-orange-500);
+  --accent-600: var(--color-orange-600);
+  --accent-700: var(--color-orange-700);
+  --accent-800: var(--color-orange-800);
+  --accent-900: var(--color-orange-900);
+  --accent-950: var(--color-orange-950);
+}
+
+/* yellow */
+[data-theme="light"][data-accent="yellow"] {
+  color-scheme: light;
+  --accent-50: var(--color-yellow-950);
+  --accent-100: var(--color-yellow-900);
+  --accent-200: var(--color-yellow-800);
+  --accent-300: var(--color-yellow-700);
+  --accent-400: var(--color-yellow-600);
+  --accent-500: var(--color-yellow-500);
+  --accent-600: var(--color-yellow-400);
+  --accent-700: var(--color-yellow-300);
+  --accent-800: var(--color-yellow-200);
+  --accent-900: var(--color-yellow-100);
+  --accent-950: var(--color-yellow-50);
+}
+
+[data-theme="dark"][data-accent="yellow"] {
+  color-scheme: dark;
+  --accent-50: var(--color-yellow-50);
+  --accent-100: var(--color-yellow-100);
+  --accent-200: var(--color-yellow-200);
+  --accent-300: var(--color-yellow-300);
+  --accent-400: var(--color-yellow-400);
+  --accent-500: var(--color-yellow-500);
+  --accent-600: var(--color-yellow-600);
+  --accent-700: var(--color-yellow-700);
+  --accent-800: var(--color-yellow-800);
+  --accent-900: var(--color-yellow-900);
+  --accent-950: var(--color-yellow-950);
+}
