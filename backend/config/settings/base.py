@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "django_vite",
     # apps
     "apps.dashboard.apps.DashboardConfig",
+    "apps.payment.apps.PaymentConfig",
 ]
 
 MIDDLEWARE = [
@@ -140,7 +141,7 @@ STATICFILES_DIRS = [
 
 
 # Media
-MEDIA_ROOT = BASE_DIR / "/media/"
+MEDIA_ROOT = BASE_DIR / "media/"
 
 MEDIA_URL = "/media/"
 
@@ -164,4 +165,12 @@ DJANGO_VITE = {
         "static_url_prefix": "/static/vite/",
         "manifest_path": BASE_DIR / "static" / "vite" / "manifest.json",
     }
+}
+
+
+# Payment gateways
+PAYMENT_GATEWAYS = {
+    "zarinpal": {
+        "merchant_id": os.getenv("ZARINPLA_MERCHANT_ID"),
+    },
 }

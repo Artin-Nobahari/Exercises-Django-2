@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+
+{% block description %}{% trans "select payment gateway" %}{% endblock description %}
+{% block title %}{% trans "payment gateway" %}{% endblock title %}
+{% block robots %}noindex, nofollow{% endblock robots %}
+
+{% block content %}
+    <main>
+        <section>
+            <div>
+                <form action="{% url "payment:gateway" %}" method="post">
+                    {% csrf_token %}
+
+                    <div>
+                        <input type="radio" name="gateway" id="zarinpal" value="zarinpal">
+                        <label for="zarinpal">{% trans "zarinpal" %}</label>
+                    </div>
+
+                    <div>
+                        <button type="submit">{% trans "submit" %}</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+{% endblock content %}

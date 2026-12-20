@@ -23,6 +23,7 @@ from django.conf import settings
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("dashboard/", include("apps.dashboard.urls")),
+    path("payment/", include("apps.payment.urls")),
 ]
 
 if settings.DEBUG == True:
