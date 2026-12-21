@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block description %}{{ project_description }}{% endblock description %}
+{% block robots %}index, follow{% endblock robots %}
+{% block title %}{% trans "home" %}{% endblock title %}
+
+{% block content %}
+    <main class="p-4">
+        <section id="hero">
+            <div class="flex flex-col gap-8">
+                
+                <!-- sliders -->
+                <div
+                    x-data="{
+                        active: 0,
+                        total: 3,
+                        timer: null,
+
+                        next() {
+                            this.active = (this.active + 1) % this.total;
+                        },
+
+                        prev() {
+                            this.active = (this.active - 1 + this.total) % this.total;
+                        },
+
+                        goTo(index) {
+                            this.active = index;
+                        },
+
+                        start() {
+                            this.stop();
+                            this.timer = setInterval(() => this.next(), 5000);
+                        },
+
+                        stop() {
+                            clearInterval(this.timer);
+                        }
+                    }"
+                    x-init="start()"
+                    @mouseenter="stop()"
+                    @mouseleave="start()"
+                    @keydown.arrow-right.prevent="next()"
+                    @keydown.arrow-left.prevent="prev()"
+                    class="relative h-40 sm:h-60 md:h-80 lg:h-100 overflow-hidden border border-theme-900 rounded-4xl drop-shadow-2xl"
+                >
+                    <!-- images -->
+                    <div
+                        class="flex h-full w-full transition-transform duration-700 ease-in-out"
+                        :style="{ transform: `translateX(-${active * 100}%)` }"
+                    >
+                        <template x-for="(image, index) in [
+                            '{% static "images/1.jpg" %}',
+                            '{% static "images/2.jpg" %}',
+                            '{% static "images/3.webp" %}'
+                        ]" :key="index">
+
+                            <div class="w-full h-full shrink-0">
+                                <a href="#" class="block w-full h-full">
+                                    <img
+                                        :src="image"
+                                        alt=""
+                                        class="block w-full h-full object-cover"
+                                    >
+                                </a>
+                            </div>
+
+                        </template>
+                    </div>
+
+                    <!-- prev -->
+                    <button
+                        type="button"
+                        @click="prev()"
+                        aria-label="Previous slide"
+                        class="absolute inset-y-0 left-2 my-auto h-fit bg-theme-500/50 p-2 rounded-full border-b border-theme-400 hover:bg-theme-600/50 active:scale-95"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m15 18-6-6 6-6"/>
+                        </svg>
+                    </button>
+
+                    <!-- next -->
+                    <button
+                        type="button"
+                        @click="next()"
+                        aria-label="Next slide"
+                        class="absolute inset-y-0 right-2 my-auto h-fit bg-theme-500/50 p-2 rounded-full border-b border-theme-400 hover:bg-theme-600/50 active:scale-95"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m9 18 6-6-6-6"/>
+                        </svg>
+                    </button>
+
+                    <!-- indicators -->
+                    <div class="absolute bottom-2 inset-x-0 flex justify-center gap-2">
+                        <template x-for="index in total" :key="index">
+                            <button
+                                type="button"
+                                @click="goTo(index - 1)"
+                                :class="active === index - 1 ? 'w-8 bg-primary-500/70 hover:bg-primary-600/70' : 'w-4 bg-theme-500/70 hover:bg-theme-600/70'"
+                                class="h-4 rounded-full transition-all duration-300"
+                                aria-label="Go to slide"
+                            ></button>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- welcome hero -->
+                <div class="flex flex-col gap-4 items-center">
+                    <h1 class="text-brand">{% blocktrans %}welcome to{% endblocktrans %} {{ project_name }}</h1>
+
+                    <p>{{ project_description }}</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+{% endblock content %}

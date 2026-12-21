@@ -11,5 +11,44 @@
 @import "./css/accent.css";
 
 /* source templates */
-@source "../../backend/templates/";
-@source "../../backend/apps/**/templates/";
+@source "../../backend/";
+/* @source "../../backend/apps/"; */
+
+@layer base {
+  * {
+    @apply transition;
+  }
+
+  html {
+    @apply font-display bg-theme-950 text-theme-50 scroll-smooth scrollbar-gutter-auto scrollbar-thumb-accent-500 scrollbar-track-theme-950 selection:text-accent-50 selection:bg-accent-500;
+  }
+
+  body {
+    @apply container flex flex-col mx-auto;
+  }
+
+  h1 {
+    @apply font-black text-4xl capitalize;
+  }
+
+  p {
+    @apply text-theme-300 first-letter:capitalize;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+@theme {
+  --font-display:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+@layer theme {
+  .text-brand {
+    @apply bg-linear-to-tr from-primary-500 to-secondary-500 bg-clip-text text-transparent;
+  }
+}
