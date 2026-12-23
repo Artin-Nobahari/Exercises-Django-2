@@ -1,0 +1,70 @@
+
+<article
+    class="bg-white rounded-2xl overflow-hidden border border-slate-100
+           shadow-sm hover:shadow-xl transition duration-300 group"
+>
+
+    <!-- Cover -->
+    <a href="{% url 'event:details' event.slug %}"
+       class="block relative overflow-hidden aspect-[16/10]">
+
+        {% if event.cover %}
+            <img
+                src="{{ event.cover.url }}"
+                alt="{{ event.title }}"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105
+                       transition duration-500"
+            >
+        {% else %}
+            <div class="w-full h-full bg-slate-200
+                        flex items-center justify-center">
+                <span class="text-slate-400">بدون تصویر</span>
+            </div>
+        {% endif %}
+
+        <span class="absolute top-4 right-4 bg-white/95
+                     text-indigo-700 text-xs font-bold
+                     px-3 py-1.5 rounded-lg">
+            {{ event.category.name }}
+        </span>
+
+    </a>
+
+
+    <!-- Content -->
+    <div class="p-5">
+
+        <h3 class="font-bold text-lg line-clamp-1">
+            <a href="{% url 'event:details' event.slug %}"
+               class="hover:text-indigo-600 transition">
+                {{ event.title }}
+            </a>
+        </h3>
+
+        <p class="text-sm text-slate-500 mt-3 line-clamp-2">
+            {{ event.description }}
+        </p>
+
+        <div class="flex items-center justify-between
+                    mt-6 pt-5 border-t border-slate-100">
+
+            <div>
+                <p class="text-xs text-slate-400">محل برگزاری</p>
+                <p class="text-sm font-semibold mt-1">
+                    {{ event.venue }}
+                </p>
+            </div>
+
+            <a href="{% url 'event:details' event.slug %}"
+               class="text-indigo-600 text-sm font-bold
+                      hover:text-indigo-800">
+                جزئیات
+                ←
+            </a>
+
+        </div>
+
+    </div>
+
+</article>

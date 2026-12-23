@@ -1,12 +1,11 @@
-from django.db import models
 from django.utils.translation import gettext_lazy as _
+from django.utils.text import slugify
+from django.db import models
 
-# Create your models here.
 
-
-class DateTimeModel(models.Model):
+class TimestampsModel(models.Model):
     """
-    The DateTimeModel class for adding `created_at` and `updated_at` fields.
+    Abstract model for creation and modification timestamps.
     """
 
     created_at = models.DateTimeField(
@@ -27,14 +26,13 @@ class DateTimeModel(models.Model):
 
 class SlugModel(models.Model):
     """
-    The SlugModel class for adding `slug` field.
+    Abstract model for unique slug.
     """
 
     slug = models.SlugField(
         max_length=255,
         blank=True,
         unique=True,
-        editable=True,
         allow_unicode=True,
         verbose_name=_("slug"),
     )
@@ -42,15 +40,32 @@ class SlugModel(models.Model):
     class Meta:
         abstract = True
 
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base_slug = slugify(
+                self.title,
+                allow_unicode=True,
+            )
+
+            slug = base_slug
+            counter = 1
+
+            while type(self).objects.filter(slug=slug).exists():
+                slug = f"{base_slug}-{counter}"
+                counter += 1
+
+            self.slug = slug
+
+        super().save(*args, **kwargs)
+
 
 class IsActiveModel(models.Model):
     """
-    The IsActiveModel class for adding `created_at`, `updated_at`, `slug` and `is_active` field.
+    Abstract model for active status.
     """
 
     is_active = models.BooleanField(
         default=True,
-        editable=True,
         verbose_name=_("is active"),
     )
 
@@ -58,9 +73,9 @@ class IsActiveModel(models.Model):
         abstract = True
 
 
-class BaseModel(DateTimeModel, SlugModel, IsActiveModel):
+class BaseModel(TimestampsModel, SlugModel, IsActiveModel):
     """
-    The BaseModel class for adding `is_active` field.
+    Base abstract model.
     """
 
     class Meta:

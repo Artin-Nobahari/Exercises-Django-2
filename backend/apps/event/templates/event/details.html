@@ -1,0 +1,235 @@
+
+{% extends "event/base.html" %}
+
+{% block title %}{{ event.title }} | Evently{% endblock %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto px-4 py-12">
+
+    <!-- Breadcrumb -->
+    <div class="text-sm text-slate-400 mb-8">
+        <a href="{% url 'event:events' %}"
+           class="hover:text-indigo-600">
+            رویدادها
+        </a>
+
+        <span class="mx-2">/</span>
+
+        <span class="text-slate-700">{{ event.title }}</span>
+    </div>
+
+
+    <!-- Cover -->
+    <div class="rounded-3xl overflow-hidden h-64 md:h-[450px] bg-slate-200">
+
+        {% if event.cover %}
+            <img
+                src="{{ event.cover.url }}"
+                alt="{{ event.title }}"
+                class="w-full h-full object-cover"
+            >
+        {% endif %}
+
+    </div>
+
+
+    <!-- Main Info -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 mt-10">
+
+        <div class="lg:col-span-2">
+
+            <span class="text-indigo-600 text-sm font-bold">
+                {{ event.category.name }}
+            </span>
+
+            <h1 class="text-3xl md:text-4xl font-extrabold mt-4">
+                {{ event.title }}
+            </h1>
+
+            <p class="text-slate-500 leading-8 mt-6">
+                {{ event.description|linebreaksbr }}
+            </p>
+
+
+            <!-- Venue -->
+            <div class="bg-white rounded-2xl p-6 mt-10 border">
+
+                <h2 class="font-bold text-xl mb-5">
+                    محل برگزاری
+                </h2>
+
+                <p class="font-semibold">{{ event.venue }}</p>
+
+                {% if event.address %}
+                    <p class="text-slate-500 mt-2">
+                        {{ event.address }}
+                    </p>
+                {% endif %}
+
+            </div>
+
+
+            <!-- Sessions -->
+            <section class="mt-12">
+
+                <h2 class="text-2xl font-extrabold mb-6">
+                    نشست‌های رویداد
+                </h2>
+
+                <div class="space-y-4">
+
+                    {% for session in sessions %}
+
+                        <div
+                            x-data="{ open: false }"
+                            class="bg-white rounded-2xl border overflow-hidden"
+                        >
+
+                            <button
+                                type="button"
+                                @click="open = !open"
+                                class="w-full flex items-center justify-between
+                                       text-right p-5 hover:bg-slate-50"
+                            >
+
+                                <div>
+                                    <h3 class="font-bold">
+                                        {{ session.title }}
+                                    </h3>
+
+                                    <p class="text-sm text-slate-500 mt-2">
+                                        {{ session.start_at|date:"Y/m/d H:i" }}
+                                    </p>
+                                </div>
+
+                                <span
+                                    class="text-indigo-600 transition"
+                                    :class="open ? 'rotate-180' : ''"
+                                >
+                                    ▼
+                                </span>
+
+                            </button>
+
+
+                            <div
+                                x-show="open"
+                                x-transition
+                                x-cloak
+                                class="border-t p-5"
+                            >
+
+                                <h4 class="font-bold mb-4">
+                                    بلیت‌های این نشست
+                                </h4>
+
+                                <div class="space-y-3">
+
+                                    {% for ticket in session.ticket_types.all %}
+
+                                        {% if ticket.is_active %}
+
+                                            <div class="flex items-center
+                                                        justify-between gap-4
+                                                        p-4 bg-slate-50 rounded-xl">
+
+                                                <div>
+                                                    <p class="font-bold">
+                                                        {{ ticket.title }}
+                                                    </p>
+
+                                                    <p class="text-xs text-slate-500 mt-2">
+                                                        ظرفیت باقی‌مانده:
+                                                        {{ ticket.remaining_capacity }}
+                                                    </p>
+                                                </div>
+
+                                                <div class="text-left">
+
+                                                    {% if ticket.discount_percent %}
+                                                        <p class="text-xs text-slate-400 line-through">
+                                                            {{ ticket.price|floatformat:0 }}
+                                                        </p>
+                                                    {% endif %}
+
+                                                    <p class="text-indigo-600 font-extrabold">
+                                                        {{ ticket.discounted_price|floatformat:0 }}
+                                                    </p>
+
+                                                </div>
+
+                                            </div>
+
+                                        {% endif %}
+
+                                    {% empty %}
+                                        <p class="text-slate-500">
+                                            هنوز بلیتی تعریف نشده است.
+                                        </p>
+                                    {% endfor %}
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+
+                        <p class="text-slate-500">
+                            هنوز نشستی برای این رویداد ثبت نشده است.
+                        </p>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Sidebar -->
+        <aside>
+
+            <div class="bg-white border rounded-2xl p-6 sticky top-24">
+
+                <h3 class="font-bold text-lg">
+                    اطلاعات رویداد
+                </h3>
+
+                <div class="mt-6 space-y-5">
+
+                    <div>
+                        <p class="text-xs text-slate-400">دسته‌بندی</p>
+                        <p class="font-semibold mt-1">
+                            {{ event.category.name }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-slate-400">محل برگزاری</p>
+                        <p class="font-semibold mt-1">
+                            {{ event.venue }}
+                        </p>
+                    </div>
+
+                </div>
+
+                <a href="#sessions"
+                   class="block text-center bg-indigo-600
+                          text-white font-bold rounded-xl
+                          py-3.5 mt-8 hover:bg-indigo-700 transition">
+                    مشاهده نشست‌ها
+                </a>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+{% endblock %}

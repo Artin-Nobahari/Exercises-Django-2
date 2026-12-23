@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "django_vite",
     # apps
     "apps.core.apps.CoreConfig",
+    "apps.event.apps.EventConfig",
     "apps.dashboard.apps.DashboardConfig",
     "apps.payment.apps.PaymentConfig",
 ]
