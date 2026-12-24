@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.utils.translation import gettext_lazy as _
+from django.utils.html import format_html
 
 from .models import (
     Category,
@@ -18,7 +19,9 @@ from .models import (
 class CategoryAdmin(admin.ModelAdmin):
     list_display = (
         "id",
+        "cover_preview",
         "title",
+        "short_description",
         "sub_category",
         "is_active",
         "updated_at",
@@ -47,6 +50,7 @@ class CategoryAdmin(admin.ModelAdmin):
     autocomplete_fields = ("sub_category",)
 
     readonly_fields = (
+        "id",
         "created_at",
         "updated_at",
     )
@@ -58,7 +62,7 @@ class CategoryAdmin(admin.ModelAdmin):
             _("General information"),
             {
                 "fields": (
-                    "name",
+                    "title",
                     "description",
                     "sub_category",
                     "cover",
@@ -78,6 +82,23 @@ class CategoryAdmin(admin.ModelAdmin):
         ),
     )
 
+    @admin.display(description=_("Short description"))
+    def short_description(self, obj):
+        if obj.description:
+            return obj.description[:150] + "..."
+        else:
+            return "-"
+
+    @admin.display(description=_("cover"))
+    def cover_preview(self, obj):
+        if obj.cover:
+            return format_html(
+                '<img src="{}" width="80" height="60" style="object-fit:cover;border-radius:5px;" />',
+                obj.image.url,
+            )
+        else:
+            return "-"
+
 
 # =========================
 # Event Image Inline
@@ -91,12 +112,12 @@ class EventImageInline(admin.TabularInline):
 
     fields = (
         "image",
-        "alt_text",
         "created_at",
         "updated_at",
     )
 
     readonly_fields = (
+        "id",
         "created_at",
         "updated_at",
     )
@@ -123,6 +144,12 @@ class EventSessionInline(admin.TabularInline):
         "is_active",
     )
 
+    readonly_fields = (
+        "id",
+        "created_at",
+        "updated_at",
+    )
+
     show_change_link = True
 
 
@@ -135,13 +162,26 @@ class EventSessionInline(admin.TabularInline):
 class EventAdmin(admin.ModelAdmin):
     list_display = (
         "id",
+        "cover",
+        "title",
+        "short_description",
+        "category",
+        "venue",
+        "status",
+        "slug",
+        "is_active",
+        "created_at",
+        "updated_at",
+    )
+
+    list_editable = (
+        "cover",
         "title",
         "category",
         "venue",
         "status",
+        "slug",
         "is_active",
-        "created_at",
-        "updated_at",
     )
 
     list_filter = (
@@ -158,12 +198,13 @@ class EventAdmin(admin.ModelAdmin):
         "description",
         "venue",
         "address",
-        "category__name",
+        "category__title",
     )
 
     autocomplete_fields = ("category",)
 
     readonly_fields = (
+        "id",
         "created_at",
         "updated_at",
     )
@@ -180,10 +221,10 @@ class EventAdmin(admin.ModelAdmin):
             _("Event information"),
             {
                 "fields": (
+                    "cover",
                     "title",
                     "description",
                     "category",
-                    "cover",
                 )
             },
         ),
@@ -217,6 +258,23 @@ class EventAdmin(admin.ModelAdmin):
         ),
     )
 
+    @admin.display(description=_("Short description"))
+    def short_description(self, obj):
+        if obj.description:
+            return obj.description[:150] + "..."
+        else:
+            return "-"
+
+    @admin.display(description=_("cover"))
+    def cover_preview(self, obj):
+        if obj.cover:
+            return format_html(
+                '<img src="{}" width="80" height="60" style="object-fit:cover;border-radius:5px;" />',
+                obj.image.url,
+            )
+        else:
+            return "-"
+
 
 # =========================
 # Ticket Type Inline
@@ -230,10 +288,13 @@ class TicketTypeInline(admin.TabularInline):
 
     fields = (
         "title",
+        "description",
         "price",
         "discount_percent",
         "capacity",
         "sold_count",
+        "sale_start",
+        "sale_end",
         "is_active",
     )
 
@@ -248,31 +309,37 @@ class TicketTypeInline(admin.TabularInline):
 @admin.register(EventSession)
 class EventSessionAdmin(admin.ModelAdmin):
     list_display = (
-        "title",
+        "id",
         "event",
+        "title",
         "start_at",
         "end_at",
         "is_active",
         "ticket_types_count",
+        "created_at",
+        "updated_at",
     )
 
-    list_display_links = ("title",)
-
     list_filter = (
+        "event__category",
         "is_active",
         "start_at",
-        "event__category",
+        "end_at",
+        "created_at",
+        "updated_at",
     )
 
     search_fields = (
         "title",
         "event__title",
+        "event__description",
         "event__slug",
     )
 
     autocomplete_fields = ("event",)
 
     readonly_fields = (
+        "id",
         "created_at",
         "updated_at",
     )
@@ -306,7 +373,7 @@ class EventSessionAdmin(admin.ModelAdmin):
         ),
     )
 
-    @admin.display(description=_("Ticket types"))
+    @admin.display(description=_("ticket types"))
     def ticket_types_count(self, obj):
         return obj.ticket_types.count()
 
@@ -319,35 +386,45 @@ class EventSessionAdmin(admin.ModelAdmin):
 @admin.register(TicketType)
 class TicketTypeAdmin(admin.ModelAdmin):
     list_display = (
-        "title",
+        "id",
         "session",
+        "title",
+        "short_description",
         "price",
         "discount_percent",
         "discounted_price_display",
         "capacity",
         "sold_count",
         "remaining_capacity_display",
+        "sale_start",
+        "sale_end",
         "is_active",
+        "created_at",
+        "updated_at",
     )
 
-    list_display_links = ("title",)
-
     list_filter = (
-        "is_active",
         "session__event",
         "session__event__category",
         "sale_start",
+        "sale_end",
+        "is_active",
+        "created_at",
+        "updated_at",
     )
 
     search_fields = (
         "title",
         "session__title",
         "session__event__title",
+        "session__event__description",
+        "session__event__slug",
     )
 
     autocomplete_fields = ("session",)
 
     readonly_fields = (
+        "id",
         "discounted_price_display",
         "remaining_capacity_display",
         "created_at",
@@ -408,6 +485,13 @@ class TicketTypeAdmin(admin.ModelAdmin):
             },
         ),
     )
+
+    @admin.display(description=_("Short description"))
+    def short_description(self, obj):
+        if obj.description:
+            return obj.description[:150] + "..."
+        else:
+            return "-"
 
     @admin.display(description=_("Discounted price"))
     def discounted_price_display(self, obj):
